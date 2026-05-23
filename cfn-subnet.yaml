@@ -1,0 +1,653 @@
+AWSTemplateFormatVersion: "2010-09-09"
+### ------------------------------------------------------------
+### Description Section
+### ------------------------------------------------------------
+Description: v1.0.0
+## 2026/3/9 Create new. Subnets.
+
+### ------------------------------------------------------------
+### Parameters Section
+### ------------------------------------------------------------
+Parameters:
+  SystemName:
+    Description: | 
+      (Required) Enter System Name (lowercase). *** Only lowercase English ***
+    Type: String
+    Default: ""
+
+  Env:
+    Description: |
+      (Required) Select Environment.
+    Type: String
+    AllowedValues:
+      - "prd"
+      - "stg"
+      - "dev"
+    Default: "dev"
+
+  VpcID:
+    Description: (Required) The VPC ID
+    Type: String
+    Default: ""
+  
+  RouteTableID:
+    Description: (Required) The Route Table ID to associate with the subnets
+    Type: String
+    Default: ""
+  
+  NaclID:
+    Description: (Required) The Network ACL ID to associate with the subnets
+    Type: String
+    Default: ""
+
+  PrivateSubnet01NameMainAZ:
+    Description: (Optional) Name tag for MainAZ PrivateSubnet01
+    Type: String
+    Default: ""
+
+  PrivateSubnet01NameSubAZ:
+    Description: (Optional) Name tag for SubAZ PrivateSubnet01
+    Type: String
+    Default: ""
+
+  PrivateSubnet01MainAZ:
+    Description: (Optional) MainAZ for PrivateSubnet01
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet01SubAZ:
+    Description: (Optional) SubAZ for PrivateSubnet01
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet01MainAZCidr:
+    Description: (Optional) CIDR Block for MainAZ PrivateSubnet01
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet01SubAzCidr:
+    Description: (Optional) CIDR Block for SubAZ PrivateSubnet01 
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet02NameMainAZ:
+    Description: (Optional) Name tag for MainAZ PrivateSubnet02
+    Type: String
+    Default: ""
+
+  PrivateSubnet02NameSubAZ:
+    Description: (Optional) Name tag for SubAZ PrivateSubnet02
+    Type: String
+    Default: ""
+
+  PrivateSubnet02MainAZ:
+    Description: (Optional) MainAZ for PrivateSubnet02
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet02SubAZ:
+    Description: (Optional) SubAZ for PrivateSubnet02
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet02MainAZCidr:
+    Description: (Optional) CIDR Block for MainAZ PrivateSubnet02
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet02SubAZCidr:
+    Description: (Optional) CIDR Block for SubAZ PrivateSubnet02
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet03NameMainAZ:
+    Description: (Optional) Name tag for MainAZ PrivateSubnet03
+    Type: String
+    Default: ""
+
+  PrivateSubnet03NameSubAZ:
+    Description: (Optional) Name tag for SubAZ PrivateSubnet03
+    Type: String
+    Default: ""
+
+  PrivateSubnet03MainAZ:
+    Description: (Optional) MainAZ for PrivateSubnet03
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet03SubAZ:
+    Description: (Optional) SubAZ for PrivateSubnet03
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet03MainAZCidr:
+    Description: (Optional) CIDR Block for MainAZ PrivateSubnet03
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet03SubAZCidr:
+    Description: (Optional) CIDR Block for SubAZ PrivateSubnet03
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet04NameMainAZ:
+    Description: (Optional) Name tag for MainAZ PrivateSubnet04
+    Type: String
+    Default: ""
+
+  PrivateSubnet04NameSubAZ:
+    Description: (Optional) Name tag for PrivateSubnet04
+    Type: String
+    Default: ""
+    
+  PrivateSubnet04MainAZ:
+    Description: (Optional) MainAZ for PrivateSubnet04
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet04SubAZ:
+    Description: (Optional) SubAZ for PrivateSubnet04
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet04MainAZCidr:
+    Description: (Optional) CIDR Block for MainAZ PrivateSubnet04
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet04SubAZCidr:
+    Description: (Optional) CIDR Block for SubAZ PrivateSubnet04
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet05NameMainAZ:
+    Description: (Optional) Name tag for MainAZ PrivateSubnet05
+    Type: String
+    Default: ""
+    
+  PrivateSubnet05NameSubAZ:
+    Description: (Optional) Name tag for SubAZ PrivateSubnet05
+    Type: String
+    Default: ""
+
+  PrivateSubnet05MainAZ:
+    Description: (Optional) MainAZ for PrivateSubnet05
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet05SubAZ:
+    Description: (Optional) SubAZ for PrivateSubnet05
+    Type: String
+    AllowedValues: ["ap-northeast-1a", "ap-northeast-1c", "ap-northeast-1d", ""]
+    Default: ""
+
+  PrivateSubnet05MainAZCidr:
+    Description: (Optional) CIDR Block for MainAZ PrivateSubnet05
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+  PrivateSubnet05SubAZCidr:
+    Description: (Optional) CIDR Block for SubAZ PrivateSubnet05
+    Type: String
+    AllowedPattern: ^$|^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\/([0-9]|[1-2]\d|3[0-2])$
+    Default: ""
+
+### ------------------------------------------------------------
+### Conditions Section
+### ------------------------------------------------------------
+Conditions:
+  CreatePrivateSubnet01Main: !And
+    - !Not [!Equals [!Ref PrivateSubnet01MainAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet01MainAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet01NameMainAZ, ""]]
+
+  CreatePrivateSubnet01Sub: !And
+    - !Not [!Equals [!Ref PrivateSubnet01SubAzCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet01SubAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet01NameSubAZ, ""]]
+
+  CreatePrivateSubnet02Main: !And
+    - !Not [!Equals [!Ref PrivateSubnet02MainAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet02MainAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet02NameMainAZ, ""]]
+
+  CreatePrivateSubnet02Sub: !And
+    - !Not [!Equals [!Ref PrivateSubnet02SubAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet02SubAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet02NameSubAZ, ""]]
+
+  CreatePrivateSubnet03Main: !And
+    - !Not [!Equals [!Ref PrivateSubnet03MainAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet03MainAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet03NameMainAZ, ""]]
+
+  CreatePrivateSubnet03Sub: !And
+    - !Not [!Equals [!Ref PrivateSubnet03SubAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet03SubAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet03NameSubAZ, ""]]
+
+  CreatePrivateSubnet04Main: !And
+    - !Not [!Equals [!Ref PrivateSubnet04MainAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet04MainAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet04NameMainAZ, ""]]
+
+  CreatePrivateSubnet04Sub: !And
+    - !Not [!Equals [!Ref PrivateSubnet04SubAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet04SubAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet04NameSubAZ, ""]]
+
+  CreatePrivateSubnet05Main: !And
+    - !Not [!Equals [!Ref PrivateSubnet05MainAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet05MainAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet05NameMainAZ, ""]]
+
+  CreatePrivateSubnet05Sub: !And
+    - !Not [!Equals [!Ref PrivateSubnet05SubAZCidr, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet05SubAZ, ""]]
+    - !Not [!Equals [!Ref PrivateSubnet05NameSubAZ, ""]]
+
+### ------------------------------------------------------------
+### Mappings Section
+### ------------------------------------------------------------
+
+### ------------------------------------------------------------
+### Resources Section
+### ------------------------------------------------------------
+
+Resources:
+### ------------------------------------------------------------
+### Subnet
+### ------------------------------------------------------------
+
+  PrivateSubnet01Main:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet01Main
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet01MainAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet01MainAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet01NameMainAZ
+
+
+  PrivateSubnet01Sub:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet01Sub
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet01SubAzCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet01SubAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet01NameSubAZ
+
+
+  PrivateSubnet02Main:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet02Main
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet02MainAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet02MainAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet02NameMainAZ
+
+
+  PrivateSubnet02Sub:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet02Sub
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet02SubAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet02SubAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet02NameSubAZ
+
+
+  PrivateSubnet03Main:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet03Main
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet03MainAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet03MainAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet03NameMainAZ
+
+
+  PrivateSubnet03Sub:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet03Sub
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet03SubAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet03SubAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet03NameSubAZ
+
+
+  PrivateSubnet04Main:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet04Main
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet04MainAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet04MainAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet04NameMainAZ
+
+
+  PrivateSubnet04Sub:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet04Sub
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet04SubAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet04SubAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet04NameSubAZ
+
+
+  PrivateSubnet05Main:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet05Main
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet05MainAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet05MainAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet05NameMainAZ
+
+
+  PrivateSubnet05Sub:
+    Type: AWS::EC2::Subnet
+    Condition: CreatePrivateSubnet05Sub
+    Properties:
+      CidrBlock: !Sub "${PrivateSubnet05SubAZCidr}"
+      VpcId: !Ref VpcID
+      AvailabilityZone: !Ref PrivateSubnet05SubAZ
+      Tags:
+        - Key: "Name"
+          Value: !Ref PrivateSubnet05NameSubAZ
+
+
+### ------------------------------------------------------------
+### RouteTable Association
+### ------------------------------------------------------------
+  PrivateSubnet01RouteTableAssociation01:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet01Main
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet01Main
+
+  PrivateSubnet01RouteTableAssociation02:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet01Sub
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet01Sub
+
+  PrivateSubnet02RouteTableAssociation01:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet02Main
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet02Main
+
+  PrivateSubnet02RouteTableAssociation02:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet02Sub
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet02Sub
+
+  PrivateSubnet03RouteTableAssociation01:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet03Main
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet03Main
+
+  PrivateSubnet03RouteTableAssociation02:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet03Sub
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet03Sub
+
+  PrivateSubnet04RouteTableAssociation01:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet04Main
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet04Main
+
+  PrivateSubnet04RouteTableAssociation02:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet04Sub
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet04Sub
+
+  PrivateSubnet05RouteTableAssociation01:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet05Main
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet05Main
+
+  PrivateSubnet05RouteTableAssociation02:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreatePrivateSubnet05Sub
+    Properties:
+      RouteTableId: !Ref RouteTableID
+      SubnetId: !Ref PrivateSubnet05Sub
+
+### ------------------------------------------------------------
+###  NACL Association
+### ------------------------------------------------------------
+  SubnetNetworkAclAssociation01:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet01Main
+    Properties:
+      SubnetId: !Ref PrivateSubnet01Main
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation02:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet01Sub
+    Properties:
+      SubnetId: !Ref PrivateSubnet01Sub
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation03:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet02Main
+    Properties:
+      SubnetId: !Ref PrivateSubnet02Main
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation04:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet02Sub
+    Properties:
+      SubnetId: !Ref PrivateSubnet02Sub
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation05:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet03Main
+    Properties:
+      SubnetId: !Ref PrivateSubnet03Main
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation06:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet03Sub
+    Properties:
+      SubnetId: !Ref PrivateSubnet03Sub
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation07:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet04Main
+    Properties:
+      SubnetId: !Ref PrivateSubnet04Main
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation08:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet04Sub
+    Properties:
+      SubnetId: !Ref PrivateSubnet04Sub
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation09:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet05Main
+    Properties:
+      SubnetId: !Ref PrivateSubnet05Main
+      NetworkAclId: !Ref NaclID
+
+  SubnetNetworkAclAssociation10:
+    Type: AWS::EC2::SubnetNetworkAclAssociation
+    Condition: CreatePrivateSubnet05Sub
+    Properties:
+      SubnetId: !Ref PrivateSubnet05Sub
+      NetworkAclId: !Ref NaclID
+
+### ------------------------------------------------------------
+###  SSM Parameters
+### ------------------------------------------------------------
+  
+  SSMPrivateSubnet01MainID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet01Main
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet01NameMainAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet01Main
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet01NameMainAZ}/id"
+
+  SSMPrivateSubnet01SubID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet01Sub
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet01NameSubAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet01Sub
+      Tags:
+        BillingGroup: !Sub Cost-${SystemName}
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet01NameSubAZ}/id"
+
+  SSMPrivateSubnet02MainID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet02Main
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet02NameMainAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet02Main
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet02NameMainAZ}/id"
+
+  SSMPrivateSubnet02SubID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet02Sub
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet02NameSubAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet02Sub
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet02NameSubAZ}/id"
+
+  SSMPrivateSubnet03MainID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet03Main
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet03NameMainAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet03Main
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet03NameMainAZ}/id"
+
+  SSMPrivateSubnet03SubID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet03Sub
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet03NameSubAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet03Sub
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet03NameSubAZ}/id"
+
+  SSMPrivateSubnet04MainID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet04Main
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet04NameMainAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet04Main
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet04NameMainAZ}/id"
+
+  SSMPrivateSubnet04SubID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet04Sub
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet04NameSubAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet04Sub
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet04NameSubAZ}/id"
+
+  SSMPrivateSubnet05MainID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet05Main
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet05NameMainAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet05Main
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet05NameMainAZ}/id"
+
+  SSMPrivateSubnet05SubID:
+    Type: AWS::SSM::Parameter
+    Condition: CreatePrivateSubnet05Sub
+    Properties:
+      Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet05NameSubAZ}/id"
+      Type: String
+      Value: !Ref PrivateSubnet05Sub
+      Tags:
+        Name: !Sub "/${SystemName}${Env}/subnet/${PrivateSubnet05NameSubAZ}/id"
+
+### ------------------------------------------------------------
+###  OutPuts Section
+### ------------------------------------------------------------

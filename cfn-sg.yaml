@@ -1,0 +1,1748 @@
+AWSTemplateFormatVersion: "2010-09-09"
+### ------------------------------------------------------------
+### Description Section
+### ------------------------------------------------------------
+Description: v1.0.0
+## 2026/3/09 Create new. Security Groups.
+
+### ------------------------------------------------------------
+### Parameters Section
+### ------------------------------------------------------------
+Parameters:
+  SystemName:
+    Description: |
+      (Required) Enter System Name (lowercase). *** Only lowercase English ***
+    Type: String
+    Default: ""
+
+  Env:
+    Description: |
+      (Required) Select Environment.
+    Type: String
+    AllowedValues:
+      - "prd"
+      - "stg"
+      - "dev"
+    Default: "dev"
+
+  VpcID:
+    Description: (Required) The VPC ID
+    Type: String
+    Default: ""
+
+  ApplyRule:
+      Description: |
+        (Required) Select whether to apply SG rules.
+      Type: String
+      AllowedValues: ["true", "false"]
+      Default: "false"
+
+  SG01Config:
+    Description: |
+      (Required) [0]GroupName/NameTag, [1]Description
+    Type: CommaDelimitedList
+    Default: ""
+
+  SG02Config:
+    Description: |
+      (Required) [0]GroupName/NameTag, [1]Description
+    Type: CommaDelimitedList
+    Default: ",,"
+  
+  ### ------------------------------------------------------------
+  ### SG01 Ingress Parameters
+  ### ------------------------------------------------------------
+  SG01Ingress01:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress02:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress03:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress04:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress05:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress06:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress07:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress08:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress09:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress10:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress11:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress12:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress13:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress14:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress15:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress16:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress17:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress18:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress19:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Ingress20:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  ### ------------------------------------------------------------
+  ### SG01 Egress Parameters
+  ### ------------------------------------------------------------
+  SG01Egress01:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress02:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress03:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress04:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress05:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress06:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress07:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+    
+  SG01Egress08:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress09:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress10:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress11:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress12:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress13:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress14:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG01Egress15:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  ### ------------------------------------------------------------
+  ### SG02 Ingress Parameters
+  ### ------------------------------------------------------------
+  SG02Ingress01:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress02:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress03:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress04:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress05:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress06:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress07:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress08:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress09:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress10:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress11:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress12:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress13:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress14:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress15:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress16:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress17:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress18:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress19:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Ingress20:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  ### ------------------------------------------------------------
+  ### SG02 Egress Parameters
+  ### ------------------------------------------------------------
+  SG02Egress01:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress02:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress03:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress04:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress05:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress06:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress07:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+    
+  SG02Egress08:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress09:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress10:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress11:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress12:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress13:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress14:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+  SG02Egress15:
+    Description: (Optional) [0]Direction, [1]Protocol, [2]FromPort, [3]ToPort, [4]CidrIp, [5]SGID, [6]PLID, [7]Description
+    Type: CommaDelimitedList
+    Default: ",,,,,,,"
+
+### ------------------------------------------------------------
+### Conditions Section
+### ------------------------------------------------------------
+Conditions:
+  CreateSG01: !Not [!Equals [!Select [0, !Ref SG01Config], ""]]
+  CreateSG02: !Not [!Equals [!Select [0, !Ref SG02Config], ""]]
+  IsApplyRule: !Equals [!Ref ApplyRule, "true"]
+
+  # --- SG01 Ingress Conditions (01-15) ---
+  HasSG01Ingress01: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress01], ingress]]
+  SG01Ingress01HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress01], ""]]
+  SG01Ingress01HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress01], ""]]
+  SG01Ingress01HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress01], ""]]
+
+  HasSG01Ingress02: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress02], ingress]]
+  SG01Ingress02HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress02], ""]]
+  SG01Ingress02HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress02], ""]]
+  SG01Ingress02HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress02], ""]]
+
+  HasSG01Ingress03: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress03], ingress]]
+  SG01Ingress03HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress03], ""]]
+  SG01Ingress03HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress03], ""]]
+  SG01Ingress03HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress03], ""]]
+
+  HasSG01Ingress04: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress04], ingress]]
+  SG01Ingress04HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress04], ""]]
+  SG01Ingress04HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress04], ""]]
+  SG01Ingress04HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress04], ""]]
+
+  HasSG01Ingress05: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress05], ingress]]
+  SG01Ingress05HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress05], ""]]
+  SG01Ingress05HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress05], ""]]
+  SG01Ingress05HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress05], ""]]
+
+  HasSG01Ingress06: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress06], ingress]]
+  SG01Ingress06HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress06], ""]]
+  SG01Ingress06HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress06], ""]]
+  SG01Ingress06HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress06], ""]]
+
+  HasSG01Ingress07: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress07], ingress]]
+  SG01Ingress07HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress07], ""]]
+  SG01Ingress07HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress07], ""]]
+  SG01Ingress07HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress07], ""]]
+
+  HasSG01Ingress08: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress08], ingress]]
+  SG01Ingress08HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress08], ""]]
+  SG01Ingress08HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress08], ""]]
+  SG01Ingress08HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress08], ""]]
+
+  HasSG01Ingress09: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress09], ingress]]
+  SG01Ingress09HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress09], ""]]
+  SG01Ingress09HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress09], ""]]
+  SG01Ingress09HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress09], ""]]
+
+  HasSG01Ingress10: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress10], ingress]]
+  SG01Ingress10HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress10], ""]]
+  SG01Ingress10HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress10], ""]]
+  SG01Ingress10HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress10], ""]]
+
+  HasSG01Ingress11: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress11], ingress]]
+  SG01Ingress11HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress11], ""]]
+  SG01Ingress11HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress11], ""]]
+  SG01Ingress11HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress11], ""]]
+
+  HasSG01Ingress12: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress12], ingress]]
+  SG01Ingress12HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress12], ""]]
+  SG01Ingress12HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress12], ""]]
+  SG01Ingress12HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress12], ""]]
+
+  HasSG01Ingress13: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress13], ingress]]
+  SG01Ingress13HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress13], ""]]
+  SG01Ingress13HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress13], ""]]
+  SG01Ingress13HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress13], ""]]
+
+  HasSG01Ingress14: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress14], ingress]]
+  SG01Ingress14HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress14], ""]]
+  SG01Ingress14HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress14], ""]]
+  SG01Ingress14HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress14], ""]]
+
+  HasSG01Ingress15: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress15], ingress]]
+  SG01Ingress15HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress15], ""]]
+  SG01Ingress15HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress15], ""]]
+  SG01Ingress15HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress15], ""]]
+
+  HasSG01Ingress16: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress16], ingress]]
+  SG01Ingress16HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress16], ""]]
+  SG01Ingress16HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress16], ""]]
+  SG01Ingress16HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress16], ""]]
+
+  HasSG01Ingress17: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress17], ingress]]
+  SG01Ingress17HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress17], ""]]
+  SG01Ingress17HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress17], ""]]
+  SG01Ingress17HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress17], ""]]
+
+  HasSG01Ingress18: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress18], ingress]]
+  SG01Ingress18HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress18], ""]]
+  SG01Ingress18HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress18], ""]]
+  SG01Ingress18HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress18], ""]]
+
+  HasSG01Ingress19: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress19], ingress]]
+  SG01Ingress19HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress19], ""]]
+  SG01Ingress19HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress19], ""]]
+  SG01Ingress19HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress19], ""]]
+
+  HasSG01Ingress20: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Ingress20], ingress]]
+  SG01Ingress20HasCidr: !Not [!Equals [!Select [4, !Ref SG01Ingress20], ""]]
+  SG01Ingress20HasSGID: !Not [!Equals [!Select [5, !Ref SG01Ingress20], ""]]
+  SG01Ingress20HasPLID: !Not [!Equals [!Select [6, !Ref SG01Ingress20], ""]]
+
+  # --- SG01 Egress Conditions (01-15) ---
+  HasSG01Egress01: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress01], egress]]
+  SG01Egress01HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress01], ""]]
+  SG01Egress01HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress01], ""]]
+  SG01Egress01HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress01], ""]]
+
+  HasSG01Egress02: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress02], egress]]
+  SG01Egress02HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress02], ""]]
+  SG01Egress02HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress02], ""]]
+  SG01Egress02HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress02], ""]]
+
+  HasSG01Egress03: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress03], egress]]
+  SG01Egress03HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress03], ""]]
+  SG01Egress03HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress03], ""]]
+  SG01Egress03HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress03], ""]]
+
+  HasSG01Egress04: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress04], egress]]
+  SG01Egress04HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress04], ""]]
+  SG01Egress04HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress04], ""]]
+  SG01Egress04HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress04], ""]]
+
+  HasSG01Egress05: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress05], egress]]
+  SG01Egress05HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress05], ""]]
+  SG01Egress05HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress05], ""]]
+  SG01Egress05HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress05], ""]]
+
+  HasSG01Egress06: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress06], egress]]
+  SG01Egress06HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress06], ""]]
+  SG01Egress06HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress06], ""]]
+  SG01Egress06HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress06], ""]]
+
+  HasSG01Egress07: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress07], egress]]
+  SG01Egress07HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress07], ""]]
+  SG01Egress07HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress07], ""]]
+  SG01Egress07HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress07], ""]]
+
+  HasSG01Egress08: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress08], egress]]
+  SG01Egress08HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress08], ""]]
+  SG01Egress08HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress08], ""]]
+  SG01Egress08HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress08], ""]]
+
+  HasSG01Egress09: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress09], egress]]
+  SG01Egress09HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress09], ""]]
+  SG01Egress09HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress09], ""]]
+  SG01Egress09HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress09], ""]]
+
+  HasSG01Egress10: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress10], egress]]
+  SG01Egress10HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress10], ""]]
+  SG01Egress10HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress10], ""]]
+  SG01Egress10HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress10], ""]]
+
+  HasSG01Egress11: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress11], egress]]
+  SG01Egress11HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress11], ""]]
+  SG01Egress11HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress11], ""]]
+  SG01Egress11HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress11], ""]]
+
+  HasSG01Egress12: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress12], egress]]
+  SG01Egress12HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress12], ""]]
+  SG01Egress12HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress12], ""]]
+  SG01Egress12HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress12], ""]]
+
+  HasSG01Egress13: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress13], egress]]
+  SG01Egress13HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress13], ""]]
+  SG01Egress13HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress13], ""]]
+  SG01Egress13HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress13], ""]]
+
+  HasSG01Egress14: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress14], egress]]
+  SG01Egress14HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress14], ""]]
+  SG01Egress14HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress14], ""]]
+  SG01Egress14HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress14], ""]]
+
+  HasSG01Egress15: !And [!Condition CreateSG01, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG01Egress15], egress]]
+  SG01Egress15HasCidr: !Not [!Equals [!Select [4, !Ref SG01Egress15], ""]]
+  SG01Egress15HasSGID: !Not [!Equals [!Select [5, !Ref SG01Egress15], ""]]
+  SG01Egress15HasPLID: !Not [!Equals [!Select [6, !Ref SG01Egress15], ""]]
+
+  # --- SG02 Ingress Conditions (01-15) ---
+  HasSG02Ingress01: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress01], ingress]]
+  SG02Ingress01HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress01], ""]]
+  SG02Ingress01HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress01], ""]]
+  SG02Ingress01HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress01], ""]]
+
+  HasSG02Ingress02: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress02], ingress]]
+  SG02Ingress02HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress02], ""]]
+  SG02Ingress02HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress02], ""]]
+  SG02Ingress02HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress02], ""]]
+
+  HasSG02Ingress03: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress03], ingress]]
+  SG02Ingress03HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress03], ""]]
+  SG02Ingress03HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress03], ""]]
+  SG02Ingress03HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress03], ""]]
+
+  HasSG02Ingress04: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress04], ingress]]
+  SG02Ingress04HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress04], ""]]
+  SG02Ingress04HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress04], ""]]
+  SG02Ingress04HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress04], ""]]
+
+  HasSG02Ingress05: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress05], ingress]]
+  SG02Ingress05HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress05], ""]]
+  SG02Ingress05HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress05], ""]]
+  SG02Ingress05HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress05], ""]]
+
+  HasSG02Ingress06: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress06], ingress]]
+  SG02Ingress06HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress06], ""]]
+  SG02Ingress06HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress06], ""]]
+  SG02Ingress06HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress06], ""]]
+
+  HasSG02Ingress07: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress07], ingress]]
+  SG02Ingress07HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress07], ""]]
+  SG02Ingress07HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress07], ""]]
+  SG02Ingress07HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress07], ""]]
+
+  HasSG02Ingress08: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress08], ingress]]
+  SG02Ingress08HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress08], ""]]
+  SG02Ingress08HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress08], ""]]
+  SG02Ingress08HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress08], ""]]
+
+  HasSG02Ingress09: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress09], ingress]]
+  SG02Ingress09HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress09], ""]]
+  SG02Ingress09HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress09], ""]]
+  SG02Ingress09HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress09], ""]]
+
+  HasSG02Ingress10: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress10], ingress]]
+  SG02Ingress10HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress10], ""]]
+  SG02Ingress10HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress10], ""]]
+  SG02Ingress10HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress10], ""]]
+
+  HasSG02Ingress11: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress11], ingress]]
+  SG02Ingress11HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress11], ""]]
+  SG02Ingress11HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress11], ""]]
+  SG02Ingress11HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress11], ""]]
+
+  HasSG02Ingress12: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress12], ingress]]
+  SG02Ingress12HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress12], ""]]
+  SG02Ingress12HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress12], ""]]
+  SG02Ingress12HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress12], ""]]
+
+  HasSG02Ingress13: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress13], ingress]]
+  SG02Ingress13HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress13], ""]]
+  SG02Ingress13HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress13], ""]]
+  SG02Ingress13HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress13], ""]]
+
+  HasSG02Ingress14: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress14], ingress]]
+  SG02Ingress14HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress14], ""]]
+  SG02Ingress14HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress14], ""]]
+  SG02Ingress14HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress14], ""]]
+
+  HasSG02Ingress15: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress15], ingress]]
+  SG02Ingress15HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress15], ""]]
+  SG02Ingress15HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress15], ""]]
+  SG02Ingress15HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress15], ""]]
+
+  HasSG02Ingress16: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress16], ingress]]
+  SG02Ingress16HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress16], ""]]
+  SG02Ingress16HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress16], ""]]
+  SG02Ingress16HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress16], ""]]
+
+  HasSG02Ingress17: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress17], ingress]]
+  SG02Ingress17HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress17], ""]]
+  SG02Ingress17HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress17], ""]]
+  SG02Ingress17HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress17], ""]]
+
+  HasSG02Ingress18: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress18], ingress]]
+  SG02Ingress18HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress18], ""]]
+  SG02Ingress18HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress18], ""]]
+  SG02Ingress18HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress18], ""]]
+
+  HasSG02Ingress19: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress19], ingress]]
+  SG02Ingress19HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress19], ""]]
+  SG02Ingress19HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress19], ""]]
+  SG02Ingress19HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress19], ""]]
+
+  HasSG02Ingress20: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Ingress20], ingress]]
+  SG02Ingress20HasCidr: !Not [!Equals [!Select [4, !Ref SG02Ingress20], ""]]
+  SG02Ingress20HasSGID: !Not [!Equals [!Select [5, !Ref SG02Ingress20], ""]]
+  SG02Ingress20HasPLID: !Not [!Equals [!Select [6, !Ref SG02Ingress20], ""]]
+
+  # --- SG02 Egress Conditions (01-15) ---
+  HasSG02Egress01: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress01], egress]]
+  SG02Egress01HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress01], ""]]
+  SG02Egress01HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress01], ""]]
+  SG02Egress01HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress01], ""]]
+
+  HasSG02Egress02: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress02], egress]]
+  SG02Egress02HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress02], ""]]
+  SG02Egress02HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress02], ""]]
+  SG02Egress02HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress02], ""]]
+
+  HasSG02Egress03: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress03], egress]]
+  SG02Egress03HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress03], ""]]
+  SG02Egress03HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress03], ""]]
+  SG02Egress03HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress03], ""]]
+
+  HasSG02Egress04: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress04], egress]]
+  SG02Egress04HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress04], ""]]
+  SG02Egress04HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress04], ""]]
+  SG02Egress04HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress04], ""]]
+
+  HasSG02Egress05: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress05], egress]]
+  SG02Egress05HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress05], ""]]
+  SG02Egress05HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress05], ""]]
+  SG02Egress05HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress05], ""]]
+
+  HasSG02Egress06: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress06], egress]]
+  SG02Egress06HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress06], ""]]
+  SG02Egress06HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress06], ""]]
+  SG02Egress06HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress06], ""]]
+
+  HasSG02Egress07: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress07], egress]]
+  SG02Egress07HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress07], ""]]
+  SG02Egress07HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress07], ""]]
+  SG02Egress07HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress07], ""]]
+
+  HasSG02Egress08: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress08], egress]]
+  SG02Egress08HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress08], ""]]
+  SG02Egress08HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress08], ""]]
+  SG02Egress08HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress08], ""]]
+
+  HasSG02Egress09: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress09], egress]]
+  SG02Egress09HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress09], ""]]
+  SG02Egress09HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress09], ""]]
+  SG02Egress09HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress09], ""]]
+
+  HasSG02Egress10: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress10], egress]]
+  SG02Egress10HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress10], ""]]
+  SG02Egress10HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress10], ""]]
+  SG02Egress10HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress10], ""]]
+
+  HasSG02Egress11: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress11], egress]]
+  SG02Egress11HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress11], ""]]
+  SG02Egress11HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress11], ""]]
+  SG02Egress11HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress11], ""]]
+
+  HasSG02Egress12: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress12], egress]]
+  SG02Egress12HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress12], ""]]
+  SG02Egress12HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress12], ""]]
+  SG02Egress12HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress12], ""]]
+
+  HasSG02Egress13: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress13], egress]]
+  SG02Egress13HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress13], ""]]
+  SG02Egress13HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress13], ""]]
+  SG02Egress13HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress13], ""]]
+
+  HasSG02Egress14: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress14], egress]]
+  SG02Egress14HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress14], ""]]
+  SG02Egress14HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress14], ""]]
+  SG02Egress14HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress14], ""]]
+
+  HasSG02Egress15: !And [!Condition CreateSG02, !Condition IsApplyRule, !Equals [!Select [0, !Ref SG02Egress15], egress]]
+  SG02Egress15HasCidr: !Not [!Equals [!Select [4, !Ref SG02Egress15], ""]]
+  SG02Egress15HasSGID: !Not [!Equals [!Select [5, !Ref SG02Egress15], ""]]
+  SG02Egress15HasPLID: !Not [!Equals [!Select [6, !Ref SG02Egress15], ""]]
+### ------------------------------------------------------------
+### Mappings Section
+### ------------------------------------------------------------       
+### ------------------------------------------------------------
+### Resources Section
+### ------------------------------------------------------------
+Resources:
+### ------------------------------------------------------------
+###  Securitygroup
+### ------------------------------------------------------------
+  SG01:
+    Type: AWS::EC2::SecurityGroup
+    Condition: CreateSG01
+    Properties:
+      GroupName: !Select [0, !Ref SG01Config]
+      GroupDescription: !Select [1, !Ref SG01Config]
+      VpcId: !Ref VpcID
+      Tags:
+        - Key: Name
+          Value: !Select [0, !Ref SG01Config]
+
+  ### Ingress Rules (01-15)
+  SG01IngressRule01:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress01
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress01]
+      FromPort: !Select [2, !Ref SG01Ingress01]
+      ToPort: !Select [3, !Ref SG01Ingress01]
+      CidrIp: !If [SG01Ingress01HasCidr, !Select [4, !Ref SG01Ingress01], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress01HasSGID, !Select [5, !Ref SG01Ingress01], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress01HasPLID, !Select [6, !Ref SG01Ingress01], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress01]
+
+  SG01IngressRule02:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress02
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress02]
+      FromPort: !Select [2, !Ref SG01Ingress02]
+      ToPort: !Select [3, !Ref SG01Ingress02]
+      CidrIp: !If [SG01Ingress02HasCidr, !Select [4, !Ref SG01Ingress02], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress02HasSGID, !Select [5, !Ref SG01Ingress02], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress02HasPLID, !Select [6, !Ref SG01Ingress02], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress02]
+
+  SG01IngressRule03:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress03
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress03]
+      FromPort: !Select [2, !Ref SG01Ingress03]
+      ToPort: !Select [3, !Ref SG01Ingress03]
+      CidrIp: !If [SG01Ingress03HasCidr, !Select [4, !Ref SG01Ingress03], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress03HasSGID, !Select [5, !Ref SG01Ingress03], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress03HasPLID, !Select [6, !Ref SG01Ingress03], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress03]
+
+  SG01IngressRule04:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress04
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress04]
+      FromPort: !Select [2, !Ref SG01Ingress04]
+      ToPort: !Select [3, !Ref SG01Ingress04]
+      CidrIp: !If [SG01Ingress04HasCidr, !Select [4, !Ref SG01Ingress04], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress04HasSGID, !Select [5, !Ref SG01Ingress04], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress04HasPLID, !Select [6, !Ref SG01Ingress04], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress04]
+
+  SG01IngressRule05:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress05
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress05]
+      FromPort: !Select [2, !Ref SG01Ingress05]
+      ToPort: !Select [3, !Ref SG01Ingress05]
+      CidrIp: !If [SG01Ingress05HasCidr, !Select [4, !Ref SG01Ingress05], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress05HasSGID, !Select [5, !Ref SG01Ingress05], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress05HasPLID, !Select [6, !Ref SG01Ingress05], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress05]
+
+  SG01IngressRule06:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress06
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress06]
+      FromPort: !Select [2, !Ref SG01Ingress06]
+      ToPort: !Select [3, !Ref SG01Ingress06]
+      CidrIp: !If [SG01Ingress06HasCidr, !Select [4, !Ref SG01Ingress06], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress06HasSGID, !Select [5, !Ref SG01Ingress06], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress06HasPLID, !Select [6, !Ref SG01Ingress06], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress06]
+
+  SG01IngressRule07:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress07
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress07]
+      FromPort: !Select [2, !Ref SG01Ingress07]
+      ToPort: !Select [3, !Ref SG01Ingress07]
+      CidrIp: !If [SG01Ingress07HasCidr, !Select [4, !Ref SG01Ingress07], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress07HasSGID, !Select [5, !Ref SG01Ingress07], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress07HasPLID, !Select [6, !Ref SG01Ingress07], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress07]
+
+  SG01IngressRule08:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress08
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress08]
+      FromPort: !Select [2, !Ref SG01Ingress08]
+      ToPort: !Select [3, !Ref SG01Ingress08]
+      CidrIp: !If [SG01Ingress08HasCidr, !Select [4, !Ref SG01Ingress08], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress08HasSGID, !Select [5, !Ref SG01Ingress08], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress08HasPLID, !Select [6, !Ref SG01Ingress08], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress08]
+
+  SG01IngressRule09:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress09
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress09]
+      FromPort: !Select [2, !Ref SG01Ingress09]
+      ToPort: !Select [3, !Ref SG01Ingress09]
+      CidrIp: !If [SG01Ingress09HasCidr, !Select [4, !Ref SG01Ingress09], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress09HasSGID, !Select [5, !Ref SG01Ingress09], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress09HasPLID, !Select [6, !Ref SG01Ingress09], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress09]
+
+  SG01IngressRule10:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress10
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress10]
+      FromPort: !Select [2, !Ref SG01Ingress10]
+      ToPort: !Select [3, !Ref SG01Ingress10]
+      CidrIp: !If [SG01Ingress10HasCidr, !Select [4, !Ref SG01Ingress10], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress10HasSGID, !Select [5, !Ref SG01Ingress10], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress10HasPLID, !Select [6, !Ref SG01Ingress10], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress10]
+
+  SG01IngressRule11:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress11
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress11]
+      FromPort: !Select [2, !Ref SG01Ingress11]
+      ToPort: !Select [3, !Ref SG01Ingress11]
+      CidrIp: !If [SG01Ingress11HasCidr, !Select [4, !Ref SG01Ingress11], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress11HasSGID, !Select [5, !Ref SG01Ingress11], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress11HasPLID, !Select [6, !Ref SG01Ingress11], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress11]
+
+  SG01IngressRule12:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress12
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress12]
+      FromPort: !Select [2, !Ref SG01Ingress12]
+      ToPort: !Select [3, !Ref SG01Ingress12]
+      CidrIp: !If [SG01Ingress12HasCidr, !Select [4, !Ref SG01Ingress12], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress12HasSGID, !Select [5, !Ref SG01Ingress12], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress12HasPLID, !Select [6, !Ref SG01Ingress12], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress12]
+
+  SG01IngressRule13:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress13
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress13]
+      FromPort: !Select [2, !Ref SG01Ingress13]
+      ToPort: !Select [3, !Ref SG01Ingress13]
+      CidrIp: !If [SG01Ingress13HasCidr, !Select [4, !Ref SG01Ingress13], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress13HasSGID, !Select [5, !Ref SG01Ingress13], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress13HasPLID, !Select [6, !Ref SG01Ingress13], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress13]
+
+  SG01IngressRule14:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress14
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress14]
+      FromPort: !Select [2, !Ref SG01Ingress14]
+      ToPort: !Select [3, !Ref SG01Ingress14]
+      CidrIp: !If [SG01Ingress14HasCidr, !Select [4, !Ref SG01Ingress14], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress14HasSGID, !Select [5, !Ref SG01Ingress14], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress14HasPLID, !Select [6, !Ref SG01Ingress14], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress14]
+
+  SG01IngressRule15:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress15
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress15]
+      FromPort: !Select [2, !Ref SG01Ingress15]
+      ToPort: !Select [3, !Ref SG01Ingress15]
+      CidrIp: !If [SG01Ingress15HasCidr, !Select [4, !Ref SG01Ingress15], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress15HasSGID, !Select [5, !Ref SG01Ingress15], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress15HasPLID, !Select [6, !Ref SG01Ingress15], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress15]
+
+  SG01IngressRule16:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress16
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress16]
+      FromPort: !Select [2, !Ref SG01Ingress16]
+      ToPort: !Select [3, !Ref SG01Ingress16]
+      CidrIp: !If [SG01Ingress16HasCidr, !Select [4, !Ref SG01Ingress16], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress16HasSGID, !Select [5, !Ref SG01Ingress16], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress16HasPLID, !Select [6, !Ref SG01Ingress16], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress16]
+
+  SG01IngressRule17:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress17
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress17]
+      FromPort: !Select [2, !Ref SG01Ingress17]
+      ToPort: !Select [3, !Ref SG01Ingress17]
+      CidrIp: !If [SG01Ingress17HasCidr, !Select [4, !Ref SG01Ingress17], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress17HasSGID, !Select [5, !Ref SG01Ingress17], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress17HasPLID, !Select [6, !Ref SG01Ingress17], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress17]
+
+  SG01IngressRule18:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress18
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress18]
+      FromPort: !Select [2, !Ref SG01Ingress18]
+      ToPort: !Select [3, !Ref SG01Ingress18]
+      CidrIp: !If [SG01Ingress18HasCidr, !Select [4, !Ref SG01Ingress18], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress18HasSGID, !Select [5, !Ref SG01Ingress18], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress18HasPLID, !Select [6, !Ref SG01Ingress18], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress18]
+
+  SG01IngressRule19:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress19
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress19]
+      FromPort: !Select [2, !Ref SG01Ingress19]
+      ToPort: !Select [3, !Ref SG01Ingress19]
+      CidrIp: !If [SG01Ingress19HasCidr, !Select [4, !Ref SG01Ingress19], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress19HasSGID, !Select [5, !Ref SG01Ingress19], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress19HasPLID, !Select [6, !Ref SG01Ingress19], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress19]
+
+  SG01IngressRule20:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG01Ingress20
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Ingress20]
+      FromPort: !Select [2, !Ref SG01Ingress20]
+      ToPort: !Select [3, !Ref SG01Ingress20]
+      CidrIp: !If [SG01Ingress20HasCidr, !Select [4, !Ref SG01Ingress20], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG01Ingress20HasSGID, !Select [5, !Ref SG01Ingress20], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG01Ingress20HasPLID, !Select [6, !Ref SG01Ingress20], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Ingress20]
+
+  ### Egress Rules (01-15)
+  SG01EgressRule01:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress01
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress01]
+      FromPort: !Select [2, !Ref SG01Egress01]
+      ToPort: !Select [3, !Ref SG01Egress01]
+      CidrIp: !If [SG01Egress01HasCidr, !Select [4, !Ref SG01Egress01], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress01HasSGID, !Select [5, !Ref SG01Egress01], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress01HasPLID, !Select [6, !Ref SG01Egress01], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress01]
+
+  SG01EgressRule02:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress02
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress02]
+      FromPort: !Select [2, !Ref SG01Egress02]
+      ToPort: !Select [3, !Ref SG01Egress02]
+      CidrIp: !If [SG01Egress02HasCidr, !Select [4, !Ref SG01Egress02], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress02HasSGID, !Select [5, !Ref SG01Egress02], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress02HasPLID, !Select [6, !Ref SG01Egress02], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress02]
+
+  SG01EgressRule03:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress03
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress03]
+      FromPort: !Select [2, !Ref SG01Egress03]
+      ToPort: !Select [3, !Ref SG01Egress03]
+      CidrIp: !If [SG01Egress03HasCidr, !Select [4, !Ref SG01Egress03], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress03HasSGID, !Select [5, !Ref SG01Egress03], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress03HasPLID, !Select [6, !Ref SG01Egress03], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress03]
+
+  SG01EgressRule04:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress04
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress04]
+      FromPort: !Select [2, !Ref SG01Egress04]
+      ToPort: !Select [3, !Ref SG01Egress04]
+      CidrIp: !If [SG01Egress04HasCidr, !Select [4, !Ref SG01Egress04], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress04HasSGID, !Select [5, !Ref SG01Egress04], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress04HasPLID, !Select [6, !Ref SG01Egress04], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress04]
+
+  SG01EgressRule05:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress05
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress05]
+      FromPort: !Select [2, !Ref SG01Egress05]
+      ToPort: !Select [3, !Ref SG01Egress05]
+      CidrIp: !If [SG01Egress05HasCidr, !Select [4, !Ref SG01Egress05], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress05HasSGID, !Select [5, !Ref SG01Egress05], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress05HasPLID, !Select [6, !Ref SG01Egress05], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress05]
+
+  SG01EgressRule06:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress06
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress06]
+      FromPort: !Select [2, !Ref SG01Egress06]
+      ToPort: !Select [3, !Ref SG01Egress06]
+      CidrIp: !If [SG01Egress06HasCidr, !Select [4, !Ref SG01Egress06], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress06HasSGID, !Select [5, !Ref SG01Egress06], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress06HasPLID, !Select [6, !Ref SG01Egress06], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress06]
+
+  SG01EgressRule07:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress07
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress07]
+      FromPort: !Select [2, !Ref SG01Egress07]
+      ToPort: !Select [3, !Ref SG01Egress07]
+      CidrIp: !If [SG01Egress07HasCidr, !Select [4, !Ref SG01Egress07], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress07HasSGID, !Select [5, !Ref SG01Egress07], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress07HasPLID, !Select [6, !Ref SG01Egress07], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress07]
+
+  SG01EgressRule08:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress08
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress08]
+      FromPort: !Select [2, !Ref SG01Egress08]
+      ToPort: !Select [3, !Ref SG01Egress08]
+      CidrIp: !If [SG01Egress08HasCidr, !Select [4, !Ref SG01Egress08], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress08HasSGID, !Select [5, !Ref SG01Egress08], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress08HasPLID, !Select [6, !Ref SG01Egress08], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress08]
+
+  SG01EgressRule09:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress09
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress09]
+      FromPort: !Select [2, !Ref SG01Egress09]
+      ToPort: !Select [3, !Ref SG01Egress09]
+      CidrIp: !If [SG01Egress09HasCidr, !Select [4, !Ref SG01Egress09], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress09HasSGID, !Select [5, !Ref SG01Egress09], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress09HasPLID, !Select [6, !Ref SG01Egress09], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress09]
+
+  SG01EgressRule10:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress10
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress10]
+      FromPort: !Select [2, !Ref SG01Egress10]
+      ToPort: !Select [3, !Ref SG01Egress10]
+      CidrIp: !If [SG01Egress10HasCidr, !Select [4, !Ref SG01Egress10], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress10HasSGID, !Select [5, !Ref SG01Egress10], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress10HasPLID, !Select [6, !Ref SG01Egress10], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress10]
+
+  SG01EgressRule11:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress11
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress11]
+      FromPort: !Select [2, !Ref SG01Egress11]
+      ToPort: !Select [3, !Ref SG01Egress11]
+      CidrIp: !If [SG01Egress11HasCidr, !Select [4, !Ref SG01Egress11], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress11HasSGID, !Select [5, !Ref SG01Egress11], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress11HasPLID, !Select [6, !Ref SG01Egress11], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress11]
+
+  SG01EgressRule12:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress12
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress12]
+      FromPort: !Select [2, !Ref SG01Egress12]
+      ToPort: !Select [3, !Ref SG01Egress12]
+      CidrIp: !If [SG01Egress12HasCidr, !Select [4, !Ref SG01Egress12], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress12HasSGID, !Select [5, !Ref SG01Egress12], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress12HasPLID, !Select [6, !Ref SG01Egress12], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress12]
+
+  SG01EgressRule13:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress13
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress13]
+      FromPort: !Select [2, !Ref SG01Egress13]
+      ToPort: !Select [3, !Ref SG01Egress13]
+      CidrIp: !If [SG01Egress13HasCidr, !Select [4, !Ref SG01Egress13], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress13HasSGID, !Select [5, !Ref SG01Egress13], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress13HasPLID, !Select [6, !Ref SG01Egress13], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress13]
+
+  SG01EgressRule14:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress14
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress14]
+      FromPort: !Select [2, !Ref SG01Egress14]
+      ToPort: !Select [3, !Ref SG01Egress14]
+      CidrIp: !If [SG01Egress14HasCidr, !Select [4, !Ref SG01Egress14], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress14HasSGID, !Select [5, !Ref SG01Egress14], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress14HasPLID, !Select [6, !Ref SG01Egress14], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress14]
+
+  SG01EgressRule15:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG01Egress15
+    Properties:
+      GroupId: !Ref SG01
+      IpProtocol: !Select [1, !Ref SG01Egress15]
+      FromPort: !Select [2, !Ref SG01Egress15]
+      ToPort: !Select [3, !Ref SG01Egress15]
+      CidrIp: !If [SG01Egress15HasCidr, !Select [4, !Ref SG01Egress15], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG01Egress15HasSGID, !Select [5, !Ref SG01Egress15], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG01Egress15HasPLID, !Select [6, !Ref SG01Egress15], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG01Egress15]
+
+### ------------------------------------------------------------
+###  Securitygroup02
+### ------------------------------------------------------------
+  SG02:
+    Type: AWS::EC2::SecurityGroup
+    Condition: CreateSG02
+    Properties:
+      GroupName: !Select [0, !Ref SG02Config]
+      GroupDescription: !Select [1, !Ref SG02Config]
+      VpcId: !Ref VpcID
+      Tags:
+        - Key: Name
+          Value: !Select [0, !Ref SG02Config]
+
+  ### Ingress Rules (01-15)
+  SG02IngressRule01:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress01
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress01]
+      FromPort: !Select [2, !Ref SG02Ingress01]
+      ToPort: !Select [3, !Ref SG02Ingress01]
+      CidrIp: !If [SG02Ingress01HasCidr, !Select [4, !Ref SG02Ingress01], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress01HasSGID, !Select [5, !Ref SG02Ingress01], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress01HasPLID, !Select [6, !Ref SG02Ingress01], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress01]
+
+  SG02IngressRule02:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress02
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress02]
+      FromPort: !Select [2, !Ref SG02Ingress02]
+      ToPort: !Select [3, !Ref SG02Ingress02]
+      CidrIp: !If [SG02Ingress02HasCidr, !Select [4, !Ref SG02Ingress02], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress02HasSGID, !Select [5, !Ref SG02Ingress02], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress02HasPLID, !Select [6, !Ref SG02Ingress02], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress02]
+
+  SG02IngressRule03:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress03
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress03]
+      FromPort: !Select [2, !Ref SG02Ingress03]
+      ToPort: !Select [3, !Ref SG02Ingress03]
+      CidrIp: !If [SG02Ingress03HasCidr, !Select [4, !Ref SG02Ingress03], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress03HasSGID, !Select [5, !Ref SG02Ingress03], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress03HasPLID, !Select [6, !Ref SG02Ingress03], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress03]
+
+  SG02IngressRule04:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress04
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress04]
+      FromPort: !Select [2, !Ref SG02Ingress04]
+      ToPort: !Select [3, !Ref SG02Ingress04]
+      CidrIp: !If [SG02Ingress04HasCidr, !Select [4, !Ref SG02Ingress04], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress04HasSGID, !Select [5, !Ref SG02Ingress04], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress04HasPLID, !Select [6, !Ref SG02Ingress04], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress04]
+
+  SG02IngressRule05:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress05
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress05]
+      FromPort: !Select [2, !Ref SG02Ingress05]
+      ToPort: !Select [3, !Ref SG02Ingress05]
+      CidrIp: !If [SG02Ingress05HasCidr, !Select [4, !Ref SG02Ingress05], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress05HasSGID, !Select [5, !Ref SG02Ingress05], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress05HasPLID, !Select [6, !Ref SG02Ingress05], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress05]
+
+  SG02IngressRule06:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress06
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress06]
+      FromPort: !Select [2, !Ref SG02Ingress06]
+      ToPort: !Select [3, !Ref SG02Ingress06]
+      CidrIp: !If [SG02Ingress06HasCidr, !Select [4, !Ref SG02Ingress06], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress06HasSGID, !Select [5, !Ref SG02Ingress06], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress06HasPLID, !Select [6, !Ref SG02Ingress06], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress06]
+
+  SG02IngressRule07:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress07
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress07]
+      FromPort: !Select [2, !Ref SG02Ingress07]
+      ToPort: !Select [3, !Ref SG02Ingress07]
+      CidrIp: !If [SG02Ingress07HasCidr, !Select [4, !Ref SG02Ingress07], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress07HasSGID, !Select [5, !Ref SG02Ingress07], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress07HasPLID, !Select [6, !Ref SG02Ingress07], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress07]
+
+  SG02IngressRule08:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress08
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress08]
+      FromPort: !Select [2, !Ref SG02Ingress08]
+      ToPort: !Select [3, !Ref SG02Ingress08]
+      CidrIp: !If [SG02Ingress08HasCidr, !Select [4, !Ref SG02Ingress08], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress08HasSGID, !Select [5, !Ref SG02Ingress08], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress08HasPLID, !Select [6, !Ref SG02Ingress08], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress08]
+
+  SG02IngressRule09:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress09
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress09]
+      FromPort: !Select [2, !Ref SG02Ingress09]
+      ToPort: !Select [3, !Ref SG02Ingress09]
+      CidrIp: !If [SG02Ingress09HasCidr, !Select [4, !Ref SG02Ingress09], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress09HasSGID, !Select [5, !Ref SG02Ingress09], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress09HasPLID, !Select [6, !Ref SG02Ingress09], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress09]
+
+  SG02IngressRule10:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress10
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress10]
+      FromPort: !Select [2, !Ref SG02Ingress10]
+      ToPort: !Select [3, !Ref SG02Ingress10]
+      CidrIp: !If [SG02Ingress10HasCidr, !Select [4, !Ref SG02Ingress10], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress10HasSGID, !Select [5, !Ref SG02Ingress10], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress10HasPLID, !Select [6, !Ref SG02Ingress10], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress10]
+
+  SG02IngressRule11:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress11
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress11]
+      FromPort: !Select [2, !Ref SG02Ingress11]
+      ToPort: !Select [3, !Ref SG02Ingress11]
+      CidrIp: !If [SG02Ingress11HasCidr, !Select [4, !Ref SG02Ingress11], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress11HasSGID, !Select [5, !Ref SG02Ingress11], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress11HasPLID, !Select [6, !Ref SG02Ingress11], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress11]
+
+  SG02IngressRule12:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress12
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress12]
+      FromPort: !Select [2, !Ref SG02Ingress12]
+      ToPort: !Select [3, !Ref SG02Ingress12]
+      CidrIp: !If [SG02Ingress12HasCidr, !Select [4, !Ref SG02Ingress12], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress12HasSGID, !Select [5, !Ref SG02Ingress12], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress12HasPLID, !Select [6, !Ref SG02Ingress12], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress12]
+
+  SG02IngressRule13:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress13
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress13]
+      FromPort: !Select [2, !Ref SG02Ingress13]
+      ToPort: !Select [3, !Ref SG02Ingress13]
+      CidrIp: !If [SG02Ingress13HasCidr, !Select [4, !Ref SG02Ingress13], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress13HasSGID, !Select [5, !Ref SG02Ingress13], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress13HasPLID, !Select [6, !Ref SG02Ingress13], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress13]
+
+  SG02IngressRule14:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress14
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress14]
+      FromPort: !Select [2, !Ref SG02Ingress14]
+      ToPort: !Select [3, !Ref SG02Ingress14]
+      CidrIp: !If [SG02Ingress14HasCidr, !Select [4, !Ref SG02Ingress14], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress14HasSGID, !Select [5, !Ref SG02Ingress14], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress14HasPLID, !Select [6, !Ref SG02Ingress14], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress14]
+
+  SG02IngressRule15:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress15
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress15]
+      FromPort: !Select [2, !Ref SG02Ingress15]
+      ToPort: !Select [3, !Ref SG02Ingress15]
+      CidrIp: !If [SG02Ingress15HasCidr, !Select [4, !Ref SG02Ingress15], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress15HasSGID, !Select [5, !Ref SG02Ingress15], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress15HasPLID, !Select [6, !Ref SG02Ingress15], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress15]
+
+  SG02IngressRule16:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress16
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress16]
+      FromPort: !Select [2, !Ref SG02Ingress16]
+      ToPort: !Select [3, !Ref SG02Ingress16]
+      CidrIp: !If [SG02Ingress16HasCidr, !Select [4, !Ref SG02Ingress16], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress16HasSGID, !Select [5, !Ref SG02Ingress16], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress16HasPLID, !Select [6, !Ref SG02Ingress16], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress16]
+
+  SG02IngressRule17:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress17
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress17]
+      FromPort: !Select [2, !Ref SG02Ingress17]
+      ToPort: !Select [3, !Ref SG02Ingress17]
+      CidrIp: !If [SG02Ingress17HasCidr, !Select [4, !Ref SG02Ingress17], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress17HasSGID, !Select [5, !Ref SG02Ingress17], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress17HasPLID, !Select [6, !Ref SG02Ingress17], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress17]
+
+  SG02IngressRule18:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress18
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress18]
+      FromPort: !Select [2, !Ref SG02Ingress18]
+      ToPort: !Select [3, !Ref SG02Ingress18]
+      CidrIp: !If [SG02Ingress18HasCidr, !Select [4, !Ref SG02Ingress18], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress18HasSGID, !Select [5, !Ref SG02Ingress18], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress18HasPLID, !Select [6, !Ref SG02Ingress18], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress18]
+
+  SG02IngressRule19:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress19
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress19]
+      FromPort: !Select [2, !Ref SG02Ingress19]
+      ToPort: !Select [3, !Ref SG02Ingress19]
+      CidrIp: !If [SG02Ingress19HasCidr, !Select [4, !Ref SG02Ingress19], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress19HasSGID, !Select [5, !Ref SG02Ingress19], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress19HasPLID, !Select [6, !Ref SG02Ingress19], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress19]
+
+  SG02IngressRule20:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasSG02Ingress20
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Ingress20]
+      FromPort: !Select [2, !Ref SG02Ingress20]
+      ToPort: !Select [3, !Ref SG02Ingress20]
+      CidrIp: !If [SG02Ingress20HasCidr, !Select [4, !Ref SG02Ingress20], !Ref "AWS::NoValue"]
+      SourceSecurityGroupId: !If [SG02Ingress20HasSGID, !Select [5, !Ref SG02Ingress20], !Ref "AWS::NoValue"]
+      SourcePrefixListId: !If [SG02Ingress20HasPLID, !Select [6, !Ref SG02Ingress20], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Ingress20]
+      
+  ### Egress Rules (01-15)
+  SG02EgressRule01:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress01
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress01]
+      FromPort: !Select [2, !Ref SG02Egress01]
+      ToPort: !Select [3, !Ref SG02Egress01]
+      CidrIp: !If [SG02Egress01HasCidr, !Select [4, !Ref SG02Egress01], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress01HasSGID, !Select [5, !Ref SG02Egress01], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress01HasPLID, !Select [6, !Ref SG02Egress01], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress01]
+
+  SG02EgressRule02:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress02
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress02]
+      FromPort: !Select [2, !Ref SG02Egress02]
+      ToPort: !Select [3, !Ref SG02Egress02]
+      CidrIp: !If [SG02Egress02HasCidr, !Select [4, !Ref SG02Egress02], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress02HasSGID, !Select [5, !Ref SG02Egress02], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress02HasPLID, !Select [6, !Ref SG02Egress02], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress02]
+
+  SG02EgressRule03:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress03
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress03]
+      FromPort: !Select [2, !Ref SG02Egress03]
+      ToPort: !Select [3, !Ref SG02Egress03]
+      CidrIp: !If [SG02Egress03HasCidr, !Select [4, !Ref SG02Egress03], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress03HasSGID, !Select [5, !Ref SG02Egress03], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress03HasPLID, !Select [6, !Ref SG02Egress03], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress03]
+
+  SG02EgressRule04:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress04
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress04]
+      FromPort: !Select [2, !Ref SG02Egress04]
+      ToPort: !Select [3, !Ref SG02Egress04]
+      CidrIp: !If [SG02Egress04HasCidr, !Select [4, !Ref SG02Egress04], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress04HasSGID, !Select [5, !Ref SG02Egress04], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress04HasPLID, !Select [6, !Ref SG02Egress04], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress04]
+
+  SG02EgressRule05:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress05
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress05]
+      FromPort: !Select [2, !Ref SG02Egress05]
+      ToPort: !Select [3, !Ref SG02Egress05]
+      CidrIp: !If [SG02Egress05HasCidr, !Select [4, !Ref SG02Egress05], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress05HasSGID, !Select [5, !Ref SG02Egress05], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress05HasPLID, !Select [6, !Ref SG02Egress05], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress05]
+
+  SG02EgressRule06:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress06
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress06]
+      FromPort: !Select [2, !Ref SG02Egress06]
+      ToPort: !Select [3, !Ref SG02Egress06]
+      CidrIp: !If [SG02Egress06HasCidr, !Select [4, !Ref SG02Egress06], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress06HasSGID, !Select [5, !Ref SG02Egress06], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress06HasPLID, !Select [6, !Ref SG02Egress06], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress06]
+
+  SG02EgressRule07:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress07
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress07]
+      FromPort: !Select [2, !Ref SG02Egress07]
+      ToPort: !Select [3, !Ref SG02Egress07]
+      CidrIp: !If [SG02Egress07HasCidr, !Select [4, !Ref SG02Egress07], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress07HasSGID, !Select [5, !Ref SG02Egress07], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress07HasPLID, !Select [6, !Ref SG02Egress07], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress07]
+
+  SG02EgressRule08:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress08
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress08]
+      FromPort: !Select [2, !Ref SG02Egress08]
+      ToPort: !Select [3, !Ref SG02Egress08]
+      CidrIp: !If [SG02Egress08HasCidr, !Select [4, !Ref SG02Egress08], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress08HasSGID, !Select [5, !Ref SG02Egress08], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress08HasPLID, !Select [6, !Ref SG02Egress08], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress08]
+
+  SG02EgressRule09:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress09
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress09]
+      FromPort: !Select [2, !Ref SG02Egress09]
+      ToPort: !Select [3, !Ref SG02Egress09]
+      CidrIp: !If [SG02Egress09HasCidr, !Select [4, !Ref SG02Egress09], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress09HasSGID, !Select [5, !Ref SG02Egress09], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress09HasPLID, !Select [6, !Ref SG02Egress09], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress09]
+
+  SG02EgressRule10:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress10
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress10]
+      FromPort: !Select [2, !Ref SG02Egress10]
+      ToPort: !Select [3, !Ref SG02Egress10]
+      CidrIp: !If [SG02Egress10HasCidr, !Select [4, !Ref SG02Egress10], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress10HasSGID, !Select [5, !Ref SG02Egress10], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress10HasPLID, !Select [6, !Ref SG02Egress10], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress10]
+
+  SG02EgressRule11:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress11
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress11]
+      FromPort: !Select [2, !Ref SG02Egress11]
+      ToPort: !Select [3, !Ref SG02Egress11]
+      CidrIp: !If [SG02Egress11HasCidr, !Select [4, !Ref SG02Egress11], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress11HasSGID, !Select [5, !Ref SG02Egress11], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress11HasPLID, !Select [6, !Ref SG02Egress11], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress11]
+
+  SG02EgressRule12:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress12
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress12]
+      FromPort: !Select [2, !Ref SG02Egress12]
+      ToPort: !Select [3, !Ref SG02Egress12]
+      CidrIp: !If [SG02Egress12HasCidr, !Select [4, !Ref SG02Egress12], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress12HasSGID, !Select [5, !Ref SG02Egress12], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress12HasPLID, !Select [6, !Ref SG02Egress12], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress12]
+
+  SG02EgressRule13:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress13
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress13]
+      FromPort: !Select [2, !Ref SG02Egress13]
+      ToPort: !Select [3, !Ref SG02Egress13]
+      CidrIp: !If [SG02Egress13HasCidr, !Select [4, !Ref SG02Egress13], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress13HasSGID, !Select [5, !Ref SG02Egress13], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress13HasPLID, !Select [6, !Ref SG02Egress13], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress13]
+
+  SG02EgressRule14:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress14
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress14]
+      FromPort: !Select [2, !Ref SG02Egress14]
+      ToPort: !Select [3, !Ref SG02Egress14]
+      CidrIp: !If [SG02Egress14HasCidr, !Select [4, !Ref SG02Egress14], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress14HasSGID, !Select [5, !Ref SG02Egress14], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress14HasPLID, !Select [6, !Ref SG02Egress14], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress14]
+
+  SG02EgressRule15:
+    Type: AWS::EC2::SecurityGroupEgress
+    Condition: HasSG02Egress15
+    Properties:
+      GroupId: !Ref SG02
+      IpProtocol: !Select [1, !Ref SG02Egress15]
+      FromPort: !Select [2, !Ref SG02Egress15]
+      ToPort: !Select [3, !Ref SG02Egress15]
+      CidrIp: !If [SG02Egress15HasCidr, !Select [4, !Ref SG02Egress15], !Ref "AWS::NoValue"]
+      DestinationSecurityGroupId: !If [SG02Egress15HasSGID, !Select [5, !Ref SG02Egress15], !Ref "AWS::NoValue"]
+      DestinationPrefixListId: !If [SG02Egress15HasPLID, !Select [6, !Ref SG02Egress15], !Ref "AWS::NoValue"]
+      Description: !Select [7, !Ref SG02Egress15]
+  
+  ### ------------------------------------------------------------
+  ###  SSM Parameters
+  ### ------------------------------------------------------------
+  SSMSecurityGroup01ID:
+    Type: AWS::SSM::Parameter
+    Condition: CreateSG01
+    Properties:
+      Name: !Join ["", ["/", !Ref SystemName, !Ref Env, "/sg/", !Select [0, !Ref SG01Config], "/id"]]
+      Type: String
+      Value: !Ref SG01
+      Tags:
+        Name: !Join ["", ["/", !Ref SystemName, !Ref Env, "/sg/", !Select [0, !Ref SG01Config], "/id"]]
+
+  SSMSecurityGroup02ID:
+    Type: AWS::SSM::Parameter
+    Condition: CreateSG02
+    Properties:
+      Name: !Join ["", ["/", !Ref SystemName, !Ref Env, "/sg/", !Select [0, !Ref SG02Config], "/id"]]
+      Type: String
+      Value: !Ref SG02
+      Tags:
+        Name: !Join ["", ["/", !Ref SystemName, !Ref Env, "/sg/", !Select [0, !Ref SG02Config], "/id"]]
+### ------------------------------------------------------------
+###  OutPuts Section
+### ------------------------------------------------------------

@@ -1,2 +1,44 @@
-# AWS_CloudFormation_universal_templates
-A collection of general-purpose CloudFormation templates
+# General-Purpose CloudFormation Templates
+
+汎用的に利用可能な AWS CloudFormation テンプレートをまとめたリポジトリです。
+
+## 概要
+
+必要なパラメータを入力するだけで、対象の AWS リソースを簡単に作成できるようにしています。
+
+インフラ構築時の重複作業を減らし、環境構築の効率化および標準化を目的としています。
+
+各テンプレートは以下を意識して作成しています。
+
+- 拡張性に優れたテンプレート内容
+- 複数環境で再利用可能
+- パラメータ入力有無によってデプロイ対象を決定できるようにする
+
+## 対象リソース
+
+現在は以下のような AWS リソースを対象としています。
+
+- VPC
+- Subnet
+- Security Groups
+- EC2
+- S3
+- IAM
+
+## 今後について
+
+対象リソースは順次追加予定です。
+
+今後も、より多くの AWS リソースや構成パターンに対応できるようテンプレートを拡充していきます。
+
+## 利用方法
+
+1. 利用したい CloudFormation テンプレートを選択
+2. 必要なパラメータを入力
+3. AWS Management Console や AWS CLI などからデプロイ
+
+## 注意事項
+
+- 本テンプレートは汎用利用を目的としています
+- 利用環境に応じて適宜カスタマイズしてください
+- 本番環境へ適用する前に、設定内容を十分確認してください
